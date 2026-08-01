@@ -13,7 +13,7 @@ export class App {
     name: 'Gersum Asfaw Kifle',
     role: 'AI Agent & Systems Engineer | Lead QA Engineer',
     location: 'Addis Ababa, Ethiopia',
-    website: 'gersumasfaw.com',
+    website: 'gersum-portfolio.vercel.app',
     phone: '+251923367623',
     linkedin: 'https://www.linkedin.com/in/gersum-asfaw-a7775057/',
     github: 'https://github.com/Gersum'
