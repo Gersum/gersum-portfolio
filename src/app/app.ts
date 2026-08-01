@@ -14,8 +14,9 @@ export class App {
     role: 'AI Agent & Systems Engineer | Lead QA Engineer',
     location: 'Addis Ababa, Ethiopia',
     website: 'gersumasfaw.com',
-    linkedin: '#',
-    github: '#'
+    phone: '+251923367623',
+    linkedin: 'https://www.linkedin.com/in/gersum-asfaw-a7775057/',
+    github: 'https://github.com/Gersum'
   };
 
   summary = `Senior Systems & AI Agent Engineer with 6+ years of professional experience spanning AI agent orchestration, telecom Business Support Systems (BSS), cloud integration, and autonomous quality engineering. Proven expertise in building production-ready multi-agent swarms (LangGraph, MCP), enterprise hybrid RAG platforms, and self-healing test automation frameworks. Master’s degree in Software Engineering with a strong track record of merging deep learning research with production-grade system design.`;
@@ -30,8 +31,12 @@ export class App {
       items: ['Hybrid Retrieval (BM25 + Dense Vectors)', 'Reciprocal Rank Fusion (RRF)', 'Query Expansion (HyDE/Multi-Query)', 'Ollama', 'FAISS', 'Anti-Hallucination Guardrails']
     },
     {
+      category: 'Frontend Development',
+      items: ['Angular', 'TypeScript', 'JavaScript', 'HTML5 / CSS3']
+    },
+    {
       category: 'Software Engineering & Cloud',
-      items: ['Python (3.12+)', 'JavaScript/TypeScript', 'Next.js', 'FastAPI', 'Node.js', 'Angular', 'PostgreSQL', 'SQLite', 'MongoDB', 'DuckDB', 'Docker', 'Kubernetes', 'Azure Cloud']
+      items: ['Python (3.12+)', '.NET', 'FastAPI', 'Node.js', 'PostgreSQL', 'SQLite', 'MongoDB', 'DuckDB', 'Docker', 'Kubernetes', 'Azure Cloud']
     },
     {
       category: 'Testing & Security',
