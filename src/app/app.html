@@ -1,0 +1,160 @@
+<div class="min-h-screen bg-[#050505] text-[#E4E4E7] font-sans selection:bg-[#3B82F6] selection:text-white print:bg-white print:text-black">
+  <div class="max-w-5xl mx-auto border-x border-[#18181B] min-h-screen flex flex-col print:border-none">
+    <!-- Header Section -->
+    <header class="border-b border-[#27272A] p-8 md:p-12 bg-[#09090B] print:border-slate-300 print:bg-white">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-8">
+        <div>
+          <h1 class="text-3xl md:text-4xl font-bold tracking-tighter text-white mb-2 uppercase print:text-black">
+            {{ personalInfo.name }}
+          </h1>
+          <p class="text-xs md:text-sm font-mono uppercase tracking-[0.2em] text-[#3B82F6] mb-6 print:text-indigo-600">
+            {{ personalInfo.role }}
+          </p>
+          <div class="flex flex-wrap gap-6 text-[10px] font-mono font-medium text-zinc-400 uppercase tracking-widest print:text-slate-600">
+            <span class="flex items-center gap-1.5">
+              <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">location_on</mat-icon>
+              {{ personalInfo.location }}
+            </span>
+            <a [href]="'https://' + personalInfo.website" target="_blank" class="flex items-center gap-1.5 hover:text-white transition-colors print:text-indigo-600">
+              <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">language</mat-icon>
+              {{ personalInfo.website }}
+            </a>
+          </div>
+        </div>
+        <div class="flex gap-4 shrink-0">
+          <button onclick="window.print()" class="bg-white text-black text-xs font-bold px-6 py-3 rounded-full flex items-center gap-2 hover:bg-zinc-200 transition-all shadow-[0_0_15px_rgba(255,255,255,0.1)] active:scale-95 print:hidden">
+            <mat-icon class="!text-[18px] !w-[18px] !h-[18px]">download</mat-icon>
+            SAVE AS PDF
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 p-8 md:p-12 space-y-16 print:space-y-8">
+      <!-- Professional Summary -->
+      <section>
+        <h2 class="text-[11px] font-bold text-zinc-500 uppercase tracking-[0.3em] mb-6 border-b border-[#27272A] pb-3 flex items-center gap-2 print:border-slate-300 print:text-slate-800">
+          <mat-icon class="text-[#3B82F6] !text-[18px] !w-[18px] !h-[18px] print:text-indigo-600">person</mat-icon>
+          Professional Summary
+        </h2>
+        <p class="text-sm md:text-base leading-relaxed text-zinc-300 print:text-slate-700">
+          {{ summary }}
+        </p>
+      </section>
+
+      <!-- Skills & Expertise -->
+      <section>
+        <h2 class="text-[11px] font-bold text-zinc-500 uppercase tracking-[0.3em] mb-6 border-b border-[#27272A] pb-3 flex items-center gap-2 print:border-slate-300 print:text-slate-800">
+          <mat-icon class="text-[#3B82F6] !text-[18px] !w-[18px] !h-[18px] print:text-indigo-600">build</mat-icon>
+          Technical Skills & Expertise
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 print:gap-4">
+          @for (skillGroup of skills; track skillGroup.category) {
+            <div class="bg-[#09090B] rounded-lg p-6 border border-[#27272A] hover:border-zinc-700 transition-colors print:bg-white print:border-slate-200 print:p-4">
+              <h3 class="text-xs font-bold text-white mb-4 uppercase tracking-wider print:text-black">{{ skillGroup.category }}</h3>
+              <div class="flex flex-wrap gap-2">
+                @for (item of skillGroup.items; track item) {
+                  <span class="inline-flex items-center bg-zinc-900 border border-zinc-800 text-[11px] px-2.5 py-1 rounded text-zinc-400 font-mono hover:text-zinc-300 transition-colors print:bg-slate-50 print:border-slate-200 print:text-slate-700">
+                    {{ item }}
+                  </span>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+
+      <!-- Experience -->
+      <section>
+        <h2 class="text-[11px] font-bold text-zinc-500 uppercase tracking-[0.3em] mb-8 border-b border-[#27272A] pb-3 flex items-center gap-2 print:border-slate-300 print:text-slate-800 print:mb-4">
+          <mat-icon class="text-[#3B82F6] !text-[18px] !w-[18px] !h-[18px] print:text-indigo-600">work</mat-icon>
+          Professional Experience
+        </h2>
+        <div class="space-y-12 print:space-y-6">
+          @for (job of experience; track job.company; let first = $first) {
+            <div class="relative pl-8 border-l-2 border-zinc-800 print:border-slate-300">
+              <div class="absolute -left-[7px] top-1.5 h-3 w-3 rounded-full print:bg-indigo-600" 
+                   [class.bg-[#3B82F6]]="first" 
+                   [class.shadow-[0_0_10px_#3B82F6]]="first"
+                   [class.bg-zinc-700]="!first"></div>
+              
+              <div class="flex flex-col md:flex-row gap-4 md:gap-8 items-start">
+                <div class="md:w-1/3 shrink-0 mt-1">
+                  <div class="text-base font-bold text-white print:text-black">{{ job.company }}</div>
+                  <div class="text-[11px] font-mono text-zinc-500 mt-1.5 uppercase tracking-wider print:text-slate-500">{{ job.period }}</div>
+                  <div class="text-[11px] font-mono text-zinc-600 mt-1 flex items-center gap-1 print:text-slate-500">
+                    <mat-icon class="!text-[14px] !w-[14px] !h-[14px]">location_on</mat-icon>
+                    {{ job.location }}
+                  </div>
+                </div>
+                <div class="md:w-2/3 w-full">
+                  <h3 class="text-sm font-mono text-[#3B82F6] mb-4 print:text-indigo-600 print:mb-2">{{ job.role }}</h3>
+                  <ul class="space-y-3 print:space-y-1.5">
+                    @for (achievement of job.achievements; track achievement) {
+                      <li class="flex gap-3 text-sm text-zinc-400 print:text-slate-700">
+                        <span class="text-zinc-600 mt-0.5 shrink-0 print:text-slate-400">▹</span>
+                        <span class="leading-relaxed">{{ achievement }}</span>
+                      </li>
+                    }
+                  </ul>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+
+      <!-- Awards & Innovations -->
+      <section>
+        <h2 class="text-[11px] font-bold text-zinc-500 uppercase tracking-[0.3em] mb-8 border-b border-[#27272A] pb-3 flex items-center gap-2 print:border-slate-300 print:text-slate-800 print:mb-4">
+          <mat-icon class="text-[#3B82F6] !text-[18px] !w-[18px] !h-[18px] print:text-indigo-600">emoji_events</mat-icon>
+          Awards & Innovations
+        </h2>
+        <div class="grid md:grid-cols-2 gap-6 print:gap-4">
+          @for (award of awards; track award.title) {
+            <div class="bg-[#09090B] p-6 rounded-lg border border-[#27272A] hover:border-zinc-700 transition-colors flex flex-col h-full print:bg-white print:border-slate-200 print:p-4">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+                <h3 class="text-sm font-bold text-white print:text-black">{{ award.title }}</h3>
+                @if (award.date) {
+                  <span class="text-[10px] font-mono text-[#3B82F6] uppercase tracking-wider print:text-indigo-600">{{ award.date }}</span>
+                }
+              </div>
+              <p class="text-sm text-zinc-400 leading-relaxed flex-1 print:text-slate-700">{{ award.description }}</p>
+            </div>
+          }
+        </div>
+      </section>
+
+      <!-- Education & Certifications -->
+      <section>
+        <h2 class="text-[11px] font-bold text-zinc-500 uppercase tracking-[0.3em] mb-8 border-b border-[#27272A] pb-3 flex items-center gap-2 print:border-slate-300 print:text-slate-800 print:mb-4">
+          <mat-icon class="text-[#3B82F6] !text-[18px] !w-[18px] !h-[18px] print:text-indigo-600">school</mat-icon>
+          Education & Certifications
+        </h2>
+        <div class="space-y-6 print:space-y-4">
+          @for (edu of education; track edu.degree; let first = $first) {
+            <div class="relative pl-8 border-l-2 border-zinc-800 print:border-slate-300">
+              <div class="absolute -left-[7px] top-1.5 h-3 w-3 rounded-full bg-zinc-700 print:bg-slate-400"></div>
+              <div>
+                <h3 class="text-sm font-bold text-white mb-1 print:text-black">{{ edu.degree }}</h3>
+                @if (edu.institution) {
+                  <div class="text-[11px] font-mono text-[#3B82F6] mt-1.5 mb-2 tracking-wider print:text-indigo-600">{{ edu.institution }}</div>
+                }
+                @if (edu.details) {
+                  <p class="text-sm text-zinc-400 mt-2 leading-relaxed print:text-slate-700">{{ edu.details }}</p>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-[#27272A] bg-[#09090B] p-8 text-center print:hidden">
+      <div class="text-[10px] font-mono text-zinc-600 uppercase tracking-[0.2em]">
+        © 2026 {{ personalInfo.name }} // SYSTEM_V4.02
+      </div>
+    </footer>
+  </div>
+</div>
